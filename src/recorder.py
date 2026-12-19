@@ -14,6 +14,7 @@
 а интерфейсу нужно в это время оставаться живым.
 """
 
+import logging
 import threading
 import time
 import wave
@@ -354,8 +355,10 @@ def _delivers_audio(device: int, seconds: float = 1.5, attempts: int = 3) -> boo
                 deadline = time.monotonic() + seconds
                 while time.monotonic() < deadline and not received:
                     time.sleep(0.02)
-        except Exception:  # noqa: BLE001 - сбой железа равносилен «не проверилось»
-            pass
+        except Exception:  # сбой железа равносилен «не проверилось»
+            logging.getLogger(__name__).debug(
+                "Проверка микрофона не удалась, попытка %d", attempt + 1, exc_info=True
+            )
 
         if received:
             return True

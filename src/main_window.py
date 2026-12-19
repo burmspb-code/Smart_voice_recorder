@@ -16,6 +16,7 @@
 """
 
 import contextlib
+import logging
 import os
 import sys
 import threading
@@ -42,7 +43,6 @@ from PyQt6.QtGui import (
 )
 from PyQt6.QtWidgets import (
     QApplication,
-    QCheckBox,
     QComboBox,
     QCompleter,
     QFileDialog,
@@ -2026,8 +2026,10 @@ class MainWindow(QMainWindow):
                 ctypes.byref(value),
                 ctypes.sizeof(value),
             )
-        except Exception:  # noqa: BLE001 - старая Windows или нет dwmapi
-            pass
+        except Exception:  # старая Windows или нет dwmapi
+            logging.getLogger(__name__).debug(
+                "Тёмный заголовок окна недоступен", exc_info=True
+            )
 
     # ---------------------------------------------------------------- выход
 
@@ -2082,8 +2084,10 @@ def _play_done_sound() -> None:
         settings = Settings()
         if not getattr(settings, "play_sound", True):
             return
-    except Exception:
-        pass
+    except Exception:  # звук не обязателен, настройки могут не прочитаться
+        logging.getLogger(__name__).debug(
+            "Настройка звука после распознавания не прочиталась", exc_info=True
+        )
 
     from src.core.icons import asset_path
 

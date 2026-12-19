@@ -7,7 +7,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from src.transcriber import format_text, transcribe_file
+from src.transcriber import PROMPT, format_text, transcribe_file
 
 
 class FormatTextTest(unittest.TestCase):
@@ -118,6 +118,31 @@ class TranscribeFileTest(unittest.TestCase):
             wav.with_suffix(".txt").read_text(encoding="utf-8"),
             "привет\nмир",
         )
+
+
+class PromptCapturingStub(WhisperStub):
+    """Подделка модели, которая запоминает переданные параметры."""
+
+    def __init__(self, segments: list[Segment]) -> None:
+        super().__init__(segments)
+        self.kwargs: dict = {}
+
+    def transcribe(self, path, **kwargs):
+        self.kwargs = kwargs
+        return super().transcribe(path, **kwargs)
+
+
+class PromptTest(unittest.TestCase):
+    """Проверяет, что модель получает подсказку стиля с пунктуацией."""
+
+    def test_initial_prompt_is_passed(self) -> None:
+        """В Whisper передаётся фраза-подсказка из константы PROMPT."""
+        wav = Path(tempfile.mkdtemp()) / "запись.wav"
+        model = PromptCapturingStub([Segment(0.0, 1.0, "привет")])
+
+        transcribe_file(model, wav)
+
+        self.assertEqual(model.kwargs.get("initial_prompt"), PROMPT)
 
 
 class VadBrokenStub(WhisperStub):

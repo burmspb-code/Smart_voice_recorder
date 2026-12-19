@@ -263,6 +263,7 @@ class Settings:
         self.auto_copy = bool(data.get("auto_copy", True))
         self.timecodes = bool(data.get("timecodes", True))
         self.play_sound = bool(data.get("play_sound", True))
+        self.auto_stop_seconds = self._read_auto_stop(data)
 
     def _read_auto_stop(self, data: dict) -> int | None:
         """Срок автостопа из настроек. None — автостоп выключен.

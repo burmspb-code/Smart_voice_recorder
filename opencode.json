@@ -1,0 +1,50 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "model": "opencode/hy4-flash-free",
+  "providers": {
+    "neuralgate": {
+      "name": "NeuralGate",
+      "env": [
+        "NEURALGATE_API_KEY"
+      ],
+      "package": "@opencode/ai/providers/openai-compatible",
+      "settings": {
+        "baseURL": "https://api.neuralgate.ru/v1",
+        "apiKey": "{env:NEURALGATE_API_KEY}"
+      },
+      "models": {
+        "nvidia/nemotron-3.5-lightning:free": {
+          "modelID": "nvidia/nemotron-3.5-lightning:free",
+          "name": "Nemotron 3.5 Lightning (free)"
+        }
+      }
+    }
+  },
+  "agents": {
+    "build": {
+      "model": "opencode/hy4-flash-free",
+      "description": "Основной разработчик для сложных правок"
+    },
+    "interviewer": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free",
+      "description": "Ведёт стартовый опрос по шаблону и готовит структуру темы"
+    },
+    "finisher": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free",
+      "description": "Запускает тесты и делает git commit"
+    },
+    "session_compactor": {
+      "mode": "subagent",
+      "model": "opencode/hy4-flash-free",
+      "description": "Компактизация сессий по запросу пользователя"
+    },
+    "compaction": {
+      "model": "opencode/hy4-flash-free"
+    }
+  },
+  "compaction": {
+    "buffer": "20%"
+  }
+}

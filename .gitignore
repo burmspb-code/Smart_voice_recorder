@@ -41,3 +41,20 @@ notes/
 # Служебное
 .DS_Store
 Thumbs.db
+
+# Секреты
+.env
+
+# Агентские файлы и команды /o/* хранятся в git проекта:
+# отменяем глобальные исключения из ~/.config/git/ignore
+!.opencode/
+!.opencode/commands/
+!.opencode/commands/o/
+!.opencode/commands/o/*.md
+!AGENTS.md
+!КОМАНДЫ.md
+!ИНСТРУКЦИЯ.md
+!docs/INDEX.md
+!docs/workflow.md
+!docs/handoff.md
+!docs/decisions.md
